@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Warrenly</title>
+  <rect width="512" height="512" rx="116" fill="#E5483A"/>
+  <polyline points="104,150 182,362 256,232 330,362 408,150" fill="none" stroke="#FFF4E6" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="232" r="30" fill="#1B1B2F"/>
+</svg>

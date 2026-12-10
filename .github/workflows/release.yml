@@ -1,0 +1,34 @@
+# Push a tag like v0.2.0 (matching "version" in package.json) and this makes a GitHub release
+# with the plugin zip that Logseq's marketplace installs.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches package.json
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME but package.json says $v"; exit 1; }
+
+      - name: Zip the plugin
+        run: |
+          mkdir -p dist/logseq-warrenly
+          cp package.json index.html style.css icon.svg README.md LICENSE *.js dist/logseq-warrenly/
+          cd dist && zip -r "logseq-warrenly-${GITHUB_REF_NAME}.zip" logseq-warrenly
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/logseq-warrenly-${GITHUB_REF_NAME}.zip" package.json \
+            --title "$GITHUB_REF_NAME" --generate-notes

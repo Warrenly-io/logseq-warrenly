@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warrenly</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@logseq/libs@0.3.6/dist/lsplugin.user.js"></script>
+</head>
+<body>
+  <div id="backdrop" hidden>
+    <div id="picker" role="dialog" aria-label="Insert a video from Warrenly">
+      <header>
+        <img src="icon.svg" alt="" class="mark" />
+        <input id="q" type="search" placeholder="Search your videos…" title="&quot;exact phrase&quot;, word*, -exclude, OR" autocomplete="off" spellcheck="false" />
+        <select id="shorts" aria-label="Videos and Shorts">
+          <option value="include">Videos + Shorts</option>
+          <option value="exclude">No Shorts</option>
+          <option value="only">Shorts only</option>
+        </select>
+        <select id="saved" aria-label="Saved filters"><option value="">Saved filters</option></select>
+        <button id="filterBtn" class="ghost" type="button" aria-expanded="false">Filters<span id="filterDot" hidden></span></button>
+        <button id="closeBtn" class="ghost icon" type="button" aria-label="Close">✕</button>
+      </header>
+
+      <div id="filters" hidden>
+        <div class="frow"><span>Show</span>
+          <select id="status">
+            <option value="active">History</option>
+            <option value="archived">Archived</option>
+            <option value="all">History + archived</option>
+            <option value="liked">Liked videos</option>
+          </select>
+        </div>
+        <div class="frow"><span>Search in</span>
+          <div class="fields">
+            <label><input type="checkbox" data-field="title" checked /> Titles</label>
+            <label><input type="checkbox" data-field="channel" checked /> Channels</label>
+            <label><input type="checkbox" data-field="description" checked /> Descriptions</label>
+            <label><input type="checkbox" data-field="tags" checked /> Tags</label>
+            <label><input type="checkbox" data-field="transcript" checked /> Transcripts</label>
+            <label><input type="checkbox" data-field="comment" checked /> Pinned comments</label>
+            <label><input type="checkbox" data-field="mytags" checked /> My tags</label>
+            <label><input type="checkbox" data-field="highlights" checked /> Highlights</label>
+          </div>
+        </div>
+        <div class="frow"><span>My tag</span><select id="fTag"><option value="">Any</option></select>
+          <span class="sub">Channel</span><input id="fChannel" type="text" placeholder="Exact channel name" /></div>
+        <div class="frow"><span>Watched</span><input type="date" id="fAfter" aria-label="Watched from" /><i>to</i><input type="date" id="fBefore" aria-label="Watched to" />
+          <span class="sub">Times</span><input type="number" min="1" id="fMinViews" placeholder="≥" aria-label="Watched at least this many times" /></div>
+        <div class="frow"><span>Length</span><input type="number" min="0" id="fMinLen" placeholder="0" aria-label="Minimum minutes" /><i>to</i><input type="number" min="0" id="fMaxLen" placeholder="any" aria-label="Maximum minutes" /><i>min</i></div>
+        <div class="frow"><span>Transcript</span>
+          <select id="fTranscript">
+            <option value="any">Any</option>
+            <option value="yes">Has a transcript</option>
+            <option value="no">No transcript</option>
+            <option value="missing">Not fetched yet</option>
+            <option value="na">N/A (no captions)</option>
+          </select>
+          <label><input type="checkbox" id="fLiked" /> Liked only</label>
+          <label><input type="checkbox" id="fPartial" /> Partial words</label>
+        </div>
+        <div class="frow end"><button id="clearBtn" class="ghost" type="button">Clear filters</button></div>
+      </div>
+
+      <div id="chips" hidden></div>
+      <div id="count" aria-live="polite"></div>
+      <ul id="list" role="listbox" aria-label="Videos"></ul>
+      <div id="setup" hidden>
+        <div id="setupStart">
+          <p><b>Connect to your Warrenly account</b></p>
+          <p class="muted">Your browser opens Warrenly. Check the code matches and click Connect there; this finishes by itself.</p>
+          <div class="srow">
+            <button id="connectBtn" type="button">Connect to Warrenly</button>
+            <button id="settingsBtn" type="button" class="ghost">Use a token instead</button>
+          </div>
+        </div>
+        <div id="setupWait" hidden>
+          <p><b>Approve in your browser</b></p>
+          <p class="muted">Warrenly should be showing this code:</p>
+          <p id="userCode" class="code"></p>
+          <p class="muted small" id="waitNote">Waiting for you to click Connect Logseq…</p>
+          <div class="srow">
+            <button id="reopenBtn" type="button" class="ghost">Open the page again</button>
+            <button id="cancelConnect" type="button" class="ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <label class="switch" title="On: real Logseq tags. Off: plain text, no #."><input type="checkbox" id="useMyTags" /> <span>Use My Tags</span></label>
+        <span id="picked" class="muted">Pick a video</span>
+        <button id="embedBtn" type="button" class="ghost" disabled aria-keyshortcuts="Enter">Embed</button>
+        <button id="pageBtn" type="button" disabled aria-keyshortcuts="Shift+Enter">Embed + page</button>
+        <button id="quoteBtn" type="button" disabled aria-keyshortcuts="Enter">Insert quote</button>
+      </footer>
+      <div id="toast" hidden></div>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

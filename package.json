@@ -1,0 +1,19 @@
+{
+  "name": "logseq-warrenly",
+  "version": "0.1.0",
+  "description": "Type /Warrenly to search your Warrenly YouTube library and insert a video: an embed, or an embed plus a page with everything Warrenly knows about it.",
+  "main": "index.html",
+  "author": "Warrenly",
+  "license": "MIT",
+  "logseq": {
+    "id": "logseq-warrenly",
+    "title": "Warrenly",
+    "icon": "./icon.svg",
+    "main": "index.html"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Warrenly-io/logseq-warrenly"
+  },
+  "homepage": "https://warrenly.io"
+}
